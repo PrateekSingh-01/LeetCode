@@ -1,22 +1,21 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        if (s.size() != t.size())
+        unordered_map<char,int>mp;
+        if(s.size()!=t.size()){
             return false;
-        unordered_map<char,int>s1;
+        }
         for(char c : s){
-            s1[c]++;
+            mp[c]++;
         }
         for(char c : t){
-            s1[c]--;
+            mp[c]--;
+            if(mp[c]==0)
+                mp.erase(c);
         }
-        for (auto &it : s1) {
-            if (it.second != 0)
-                return false;
+        if(mp.empty()){
+            return true;
         }
-
-        return true;
-
-
+        return false;
     }
 };
